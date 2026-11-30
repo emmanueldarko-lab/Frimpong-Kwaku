@@ -1,0 +1,10 @@
+.env
+.venv/
+.venv-*/
+__pycache__/
+.pytest_cache/
+tests/
+.vscode/
+start.bat
+run.py
+requirements-dev.txt

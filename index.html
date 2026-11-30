@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c14">
+  <title>Frimpong Face Detect — Smart Face Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Frimpong Face Detect home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Frimpong <span class="brand-light">Face Detect</span><small>SMART FACE ANALYSIS</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span class="nav-icon">▧</span> Image analysis <span class="nav-dot"></span></a>
+      <div class="side-label side-label-spaced">SYSTEM</div>
+      <div class="system-card">
+        <div class="system-top"><span class="status-led" id="sideLed"></span><span>Model connection</span></div>
+        <strong id="sideStatus">Checking status…</strong>
+        <small id="sideModel">Frimpong Face Detector</small>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar">FD</div>
+        <div><strong>Frimpong Face Detect</strong><small>Local workspace</small></div>
+        <span class="more">•••</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> <strong>Image analysis</strong></div>
+        <div class="top-actions"><span class="secure"><i></i> Secure inference</span><div class="top-avatar">FD</div></div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span></span> AI-POWERED FACE ANALYSIS</div>
+          <h1>Understand who's <em>in the picture.</em></h1>
+          <p>Upload a photo to identify the recognised primary subject and distinguish them from other people in the scene.</p>
+        </div>
+        <div class="model-pill"><span class="pulse"></span><div><small>ACTIVE MODEL</small><strong id="modelName">Frimpong Face Detector</strong></div></div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel upload-panel">
+          <div class="panel-heading">
+            <div><span class="step">01</span><h2>Upload an image</h2></div>
+            <span class="file-note">JPG · PNG · WEBP</span>
+          </div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an image or drop it here">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div>
+            <h3>Drop your image here</h3>
+            <p>or <button class="browse-link" id="browseBtn" type="button">browse files</button> from your device</p>
+            <span class="size-note">Maximum file size: 15 MB</span>
+          </div>
+          <div class="selected-file hidden" id="selectedFile">
+            <div class="file-thumb">IMG</div>
+            <div class="file-meta"><strong id="fileName">image.jpg</strong><small id="fileSize">0 KB</small></div>
+            <button class="icon-button" id="removeFile" aria-label="Remove image" type="button">×</button>
+          </div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="analyzeBtn" disabled><span class="btn-spark">✦</span> Analyse image <span>→</span></button>
+            <button class="btn btn-quiet" id="clearBtn" disabled>Clear</button>
+          </div>
+          <div class="privacy-note"><span>⌑</span> Your image is sent securely to your configured Frimpong Face Detect inference service.</div>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-heading">
+            <div><span class="step">02</span><h2>Detection preview</h2></div>
+            <span class="live-tag"><i></i> LIVE CANVAS</span>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <div class="empty-preview" id="emptyPreview">
+              <div class="preview-symbol"><span>▧</span><i></i></div>
+              <strong>Your image will appear here</strong>
+              <small>Face detection boxes and subject labels will be overlaid on the image.</small>
+            </div>
+            <canvas id="previewCanvas" class="hidden"></canvas>
+            <div class="loading-overlay hidden" id="loadingOverlay"><div class="loader"></div><strong>Analysing image</strong><small>Running Frimpong Face Detect model inference…</small></div>
+          </div>
+          <div class="preview-footer"><span id="previewDimensions">No image selected</span><span id="detectionCount">0 detections</span></div>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <div class="results-title"><div><span class="step">03</span><h2>Recognition results</h2></div><span class="result-caption" id="resultCaption">Waiting for an image</span></div>
+        <div class="results-grid">
+          <article class="panel primary-card">
+            <div class="card-kicker"><span class="primary-indicator"></span> PRIMARY SUBJECT</div>
+            <div class="primary-content" id="primaryContent">
+              <div class="subject-placeholder">?</div>
+              <div><h3>Not identified yet</h3><p>Run an analysis to see the primary subject.</p></div>
+            </div>
+            <div class="primary-foot"><span>MODEL IDENTIFICATION</span><span id="primaryConfidence">—</span></div>
+          </article>
+          <article class="panel people-card">
+            <div class="people-header"><div><h3>Other detected people</h3><p>Additional faces or people found in the image.</p></div><span class="count-badge" id="otherCount">0</span></div>
+            <div class="people-list" id="peopleList"><div class="no-people">Other detections will appear here.</div></div>
+          </article>
+        </div>
+        <div class="notice hidden" id="notice" role="status"></div>
+      </section>
+      <footer><span>© 2026 Frimpong Face Detect</span><span>Powered by your deployed Ultralytics model</span></footer>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
