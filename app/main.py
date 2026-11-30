@@ -1,13 +1,9 @@
-from __future__ import annotations
-
-import json
 import os
-from pathlib import Path
-from typing import Any
-from urllib.parse import urlsplit
-
 import httpx
+
+from pathlib import Path
 from dotenv import load_dotenv
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
